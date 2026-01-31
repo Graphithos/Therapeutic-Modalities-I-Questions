@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Therapeutic Modalities 1 Lecture No. 1 MCQs Quiz</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #3498db;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        .author {
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        .description {
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+        .progress-container {
+            background: #ecf0f1;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            position: relative;
+            height: 10px;
+        }
+        .progress-bar {
+            height: 100%;
+            background: #3498db;
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .question {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .question-number {
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+        .question-text {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        .options {
+            display: grid;
+            grid-gap: 10px;
+        }
+        .option {
+            padding: 12px 15px;
+            background: #fff;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .option:hover {
+            background: #f1f8ff;
+            border-color: #a3d0fd;
+        }
+        .option.selected {
+            background: #d1ecf1;
+            border-color: #17a2b8;
+        }
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+        .feedback {
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+        }
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        button {
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+        button:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+        .results {
+            text-align: center;
+            padding: 30px;
+            display: none;
+        }
+        .score {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        .score-value {
+            font-size: 48px;
+            color: #3498db;
+            font-weight: bold;
+        }
+        .restart-btn {
+            margin-top: 20px;
+            background: #2ecc71;
+        }
+        .restart-btn:hover {
+            background: #27ae60;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Therapeutic Modalities 1 Lecture No. 1 MCQs Quiz</h1>
+            <p class="author">Dr. Samy Salem</p>
+            <p class="description">Test your knowledge of Therapeutic Modalities 1 Lecture No. 1</p>
+        </header>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="stats">
+            <div>Question: <span id="current-question">1</span>/<span id="total-questions">40</span></div>
+            <div>Score: <span id="score">0</span>/<span id="total-score">40</span></div>
+        </div>
+
+        <div id="quiz-container">
+            <!-- Questions will be inserted here by JavaScript -->
+        </div>
+
+        <div class="navigation">
+            <button id="prev-btn" disabled>Previous</button>
+            <button id="next-btn">Next</button>
+        </div>
+
+        <div id="results" class="results">
+            <div class="score">Your Score: <span class="score-value" id="final-score">0</span>/40</div>
+            <p id="performance-message"></p>
+            <button class="restart-btn" id="restart-btn">Restart Quiz</button>
+        </div>
+    </div>
+
+    <script>
+        // Quiz data
+        const quizData = [
+            {
+                question: "What is the systematic, planned performance of physical movements, postures, or activities intended to remediate impairments and improve function?",
+                options: [
+                    "Physical Activity",
+                    "Therapeutic Exercise",
+                    "Athletic Training",
+                    "Movement Therapy"
+                ],
+                answer: 1,
+                explanation: "Therapeutic Exercise (Page 8)"
+            },
+            {
+                question: "Which of the following is a basic requirement for a movement system practitioner?",
+                options: [
+                    "Specialization in a single body system",
+                    "Knowledge of the movement system and its components",
+                    "The ability to prescribe medication for pain management",
+                    "Focusing only on surgical rehabilitation"
+                ],
+                answer: 1,
+                explanation: "Knowledge of the movement system and its components (Page 6)"
+            },
+            {
+                question: "An impairment is best defined as:",
+                options: [
+                    "A problem in body function or structure such as a significant deviation or loss",
+                    "A restriction in performing a daily activity",
+                    "A societal limitation faced by an individual",
+                    "The inability to participate in social roles"
+                ],
+                answer: 0,
+                explanation: "A problem in body function or structure such as a significant deviation or loss (Page 7)"
+            },
+            {
+                question: "Therapeutic exercise programs designed by physical therapists are characterized by being:",
+                options: [
+                    "Standardized for specific diagnoses",
+                    "Individualized to the unique needs of each patient",
+                    "Focused primarily on strength training",
+                    "Limited to clinical settings only"
+                ],
+                answer: 1,
+                explanation: "Individualized to the unique needs of each patient (Page 8)"
+            },
+            {
+                question: "Which component of physical function is defined as the ability to align body segments against gravity to maintain or move the body within the available base of support without falling?",
+                options: [
+                    "Coordination",
+                    "Mobility",
+                    "Muscle Performance",
+                    "Balance"
+                ],
+                answer: 3,
+                explanation: "Balance (Page 10)"
+            },
+            {
+                question: "In the context of physical function, the terms 'flexibility' and 'mobility' are:",
+                options: [
+                    "Completely different and unrelated concepts",
+                    "Synonymous, but flexibility only refers to joints",
+                    "Mutually exclusive",
+                    "Used interchangeably to mean the ability to move without restriction"
+                ],
+                answer: 3,
+                explanation: "Used interchangeably to mean the ability to move without restriction (Page 12)"
+            },
+            {
+                question: "Therapeutic exercises distinguishes mobility and flexibility by noting that flexibility is primarily concerned with:",
+                options: [
+                    "Joint movement and surrounding structures",
+                    "The pliability of ligaments",
+                    "The ability to stretch muscles to their full length",
+                    "Neuromuscular control"
+                ],
+                answer: 2,
+                explanation: "The ability to stretch muscles to their full length (Page 12)"
+            },
+            {
+                question: "What term encompasses the capacity of a muscle to produce tension and do physical work, including strength, power, and endurance?",
+                options: [
+                    "Muscle Performance",
+                    "Neuromuscular Control",
+                    "Functional Excursion",
+                    "Cardiopulmonary Fitness"
+                ],
+                answer: 0,
+                explanation: "Muscle Performance (Page 13)"
+            },
+            {
+                question: "The ability to generate force quickly, which is a combination of strength and speed, is defined as:",
+                options: [
+                    "Muscular Strength",
+                    "Muscular Endurance",
+                    "Power",
+                    "Coordination"
+                ],
+                answer: 2,
+                explanation: "Power (Page 16)"
+            },
+            {
+                question: "The correct timing and sequencing of muscle firing leading to smooth, accurate, and efficient movement is known as:",
+                options: [
+                    "Balance",
+                    "Stability",
+                    "Coordination",
+                    "Mobility"
+                ],
+                answer: 2,
+                explanation: "Coordination (Page 17)"
+            },
+            {
+                question: "All of the following are factors that influence a patient's safety during exercise EXCEPT:",
+                options: [
+                    "The patient's age and medical history",
+                    "The brand of exercise equipment used",
+                    "Medications the patient is taking",
+                    "Fatigue and the time of recovery"
+                ],
+                answer: 1,
+                explanation: "The brand of exercise equipment used (Page 19-20)"
+            },
+            {
+                question: "What can imposed excessive forces and physical stresses during exercise cause?",
+                options: [
+                    "Only improved fitness",
+                    "Acute injuries like sprains or chronic conditions like repetitive stress disorders",
+                    "A guaranteed increase in flexibility",
+                    "Decreased muscle performance"
+                ],
+                answer: 1,
+                explanation: "Acute injuries like sprains or chronic conditions like repetitive stress disorders (Page 21)"
+            },
+            {
+                question: "For accurate and safe performance of exercise, a patient should be instructed to pay attention to:",
+                options: [
+                    "The music played during the session",
+                    "Proper posture, correct movement patterns, and appropriate intensity",
+                    "Competing with others in the clinic",
+                    "Ignoring signs of fatigue to build endurance"
+                ],
+                answer: 1,
+                explanation: "Proper posture, correct movement patterns, and appropriate intensity (Page 22)"
+            },
+            {
+                question: "The absence of normal forces on the body, such as with prolonged bed rest, can lead to:",
+                options: [
+                    "Increased bone density",
+                    "Strengthened muscles and joints",
+                    "Degeneration, degradation, or deformity",
+                    "Improved circulatory efficiency"
+                ],
+                answer: 2,
+                explanation: "Degeneration, degradation, or deformity (Page 21)"
+            },
+            {
+                question: "Range of Motion (ROM) is best defined as:",
+                options: [
+                    "The strength of a muscle contraction",
+                    "A measure of cardiopulmonary fitness",
+                    "The speed of movement",
+                    "The full motion possible in any joint"
+                ],
+                answer: 3,
+                explanation: "The full motion possible in any joint (Page 25)"
+            },
+            {
+                question: "What term describes the gross motion that occurs when bony segments move around a joint axis, such as elbow flexion?",
+                options: [
+                    "Arthrokinematics",
+                    "Functional Excursion",
+                    "Osteokinematics",
+                    "End Feel"
+                ],
+                answer: 2,
+                explanation: "Osteokinematics (Page 26)"
+            },
+            {
+                question: "Active Range of Motion (AROM) is movement produced by:",
+                options: [
+                    "An external force with no muscle contraction",
+                    "Gravity alone",
+                    "Active contraction of the muscles crossing the joint",
+                    "A mechanical device"
+                ],
+                answer: 2,
+                explanation: "Active contraction of the muscles crossing the joint (Page 39)"
+            },
+            {
+                question: "Passive Range of Motion (PROM) is movement produced:",
+                options: [
+                    "By the patient's own muscle effort",
+                    "Against resistance",
+                    "To increase muscle strength",
+                    "Entirely by an external force"
+                ],
+                answer: 3,
+                explanation: "Entirely by an external force (Page 38)"
+            },
+            {
+                question: "Active-Assistive Range of Motion (A-AROM) is typically used when:",
+                options: [
+                    "A patient has normal muscle strength",
+                    "The goal is to build maximum power",
+                    "A patient has weak musculature and needs assistance",
+                    "A joint is completely immobilized"
+                ],
+                answer: 2,
+                explanation: "A patient has weak musculature and needs assistance (Page 46)"
+            },
+            {
+                question: "The sensation felt by the examiner when a joint is at the end of its available passive range is called:",
+                options: [
+                    "Arthrokinematics",
+                    "Functional Excursion",
+                    "End Feel",
+                    "Osteokinematics"
+                ],
+                answer: 2,
+                explanation: "End Feel (Page 28)"
+            },
+            {
+                question: "A 'Soft End Feel,' such as during elbow flexion, is characterized by a painless sensation caused by:",
+                options: [
+                    "Bone contacting bone",
+                    "Muscle bulk approximation",
+                    "A torn ligament",
+                    "A joint capsule stretch"
+                ],
+                answer: 1,
+                explanation: "Muscle bulk approximation (Page 29)"
+            },
+            {
+                question: "The distance a muscle is capable of shortening after being elongated to its maximum is known as its:",
+                options: [
+                    "Arthrokinematic range",
+                    "Passive Insufficiency",
+                    "Functional Excursion",
+                    "End Feel"
+                ],
+                answer: 2,
+                explanation: "Functional Excursion (Page 31)"
+            },
+            {
+                question: "What occurs when a multi-joint muscle is too short to produce effective tension?",
+                options: [
+                    "Active Insufficiency",
+                    "Passive Insufficiency",
+                    "Arthrokinematic Roll",
+                    "Osteokinematic Stop"
+                ],
+                answer: 0,
+                explanation: "Active Insufficiency (Page 33)"
+            },
+            {
+                question: "An intrinsic factor that influences available joint ROM is:",
+                options: [
+                    "The patient's age",
+                    "The pliability of the joint capsule",
+                    "A systemic disease",
+                    "A previous surgical insult"
+                ],
+                answer: 1,
+                explanation: "The pliability of the joint capsule (Page 34)"
+            },
+            {
+                question: "Which of the following is an extrinsic factor affecting ROM?",
+                options: [
+                    "The shape of the articulating bony surfaces",
+                    "The strength of the musculature acting on the joint",
+                    "The patient's age",
+                    "The congruency of the joint surfaces"
+                ],
+                answer: 2,
+                explanation: "The patient's age (Page 35)"
+            },
+            {
+                question: "What is a primary goal of performing Passive ROM (PROM)?",
+                options: [
+                    "To significantly increase muscular strength",
+                    "To improve cardiopulmonary endurance",
+                    "To decrease complications like cartilage degeneration that occur with immobilization",
+                    "To develop high levels of coordination"
+                ],
+                answer: 2,
+                explanation: "To decrease complications like cartilage degeneration that occur with immobilization (Page 42)"
+            },
+            {
+                question: "PROM is indicated for all of the following patients EXCEPT:",
+                options: [
+                    "A comatose patient",
+                    "A patient immediately after surgical repair of a tendon when active motion would compromise the repair",
+                    "A patient with strong, healthy muscles who is trying to build power",
+                    "A paralyzed patient on complete bed rest"
+                ],
+                answer: 2,
+                explanation: "A patient with strong, healthy muscles who is trying to build power (Page 43)"
+            },
+            {
+                question: "A key limitation of Passive ROM (PROM) is that it:",
+                options: [
+                    "Is highly effective at preventing muscle atrophy",
+                    "Is the best method for improving coordination",
+                    "Significantly enhances circulation more than active motion",
+                    "Does not increase muscle strength or endurance"
+                ],
+                answer: 3,
+                explanation: "Does not increase muscle strength or endurance (Page 45)"
+            },
+            {
+                question: "A key goal of Active ROM (AROM) is to:",
+                options: [
+                    "Provide continuous movement via a machine post-surgery",
+                    "Maintain the physiological elasticity and contractility of the participating muscles",
+                    "Be used exclusively for patients under anesthesia",
+                    "Replace the need for stretching"
+                ],
+                answer: 1,
+                explanation: "Maintain the physiological elasticity and contractility of the participating muscles (Page 49)"
+            },
+            {
+                question: "A limitation of Active ROM (AROM) for strong muscles is that it:",
+                options: [
+                    "Does not maintain or increase strength",
+                    "Is the most effective way to build power",
+                    "Cannot be used for aerobic conditioning",
+                    "Always leads to increased joint stability"
+                ],
+                answer: 0,
+                explanation: "Does not maintain or increase strength (Page 50)"
+            },
+            {
+                question: "A precaution for applying ROM exercises is when:",
+                options: [
+                    "The patient is healthy and fit",
+                    "The goal is to prevent contractures",
+                    "The patient enjoys the movement",
+                    "Motion is disruptive to the healing process, such as after acute tears or fractures"
+                ],
+                answer: 3,
+                explanation: "Motion is disruptive to the healing process, such as after acute tears or fractures (Page 51)"
+            },
+            {
+                question: "When applying ROM techniques, how many repetitions are typically suggested to be performed smoothly and rhythmically?",
+                options: [
+                    "1 to 2 repetitions",
+                    "5 to 10 repetitions",
+                    "20 to 30 repetitions",
+                    "Until muscle failure"
+                ],
+                answer: 1,
+                explanation: "5 to 10 repetitions (Page 64)"
+            },
+            {
+                question: "When applying Active-Assistive ROM (A-AROM), assistance should be provided:",
+                options: [
+                    "Only as needed for smooth motion, often at the beginning or end of the range",
+                    "Throughout the entire range, regardless of patient strength",
+                    "Only when the patient is in pain",
+                    "To completely take over the movement from the patient"
+                ],
+                answer: 0,
+                explanation: "Only as needed for smooth motion, often at the beginning or end of the range (Page 66)"
+            },
+            {
+                question: "What is 'Functional Range of Motion'?",
+                options: [
+                    "The maximum possible ROM at a joint",
+                    "The ROM required for an individual to maintain maximal independence in daily activities",
+                    "The ROM measured using a goniometer",
+                    "The ROM achieved only through passive stretching"
+                ],
+                answer: 1,
+                explanation: "The ROM required for an individual to maintain maximal independence in daily activities (Page 71)"
+            },
+            {
+                question: "Which of the following is a TRUE statement?",
+                options: [
+                    "When moving a segment through its ROM, only the muscles are affected.",
+                    "Joint range is the same as the functional excursion of a muscle.",
+                    "Body segment size could limit osteokinematic motions.",
+                    "Range of motion is used only for treatment, not for examination."
+                ],
+                answer: 2,
+                explanation: "Body segment size could limit osteokinematic motions. (Page 36 & 74)"
+            },
+            {
+                question: "According to the definition of therapeutic exercise and its impact on the disablement process, which of the following is a correct statement?",
+                options: [
+                    "Remediate, decrease, or prevent physical impairments and functional limitations",
+                    "Remediate physical impairments but has little to no impact on functional limitations",
+                    "Halt or retard the process of disablement but cannot partially or fully reverse it",
+                    "Remediate impairments but cannot reduce risk factors for pathology"
+                ],
+                answer: 0,
+                explanation: "Remediate, decrease, or prevent physical impairments and functional limitations (Page 77)"
+            },
+            {
+                question: "Which safety measure prevents injury to the physical therapist during exercise?",
+                options: [
+                    "Screen the patient's current health status",
+                    "Maintain proper body mechanics while applying manual techniques",
+                    "Assess the physical environment for adequate space",
+                    "Provide feedback for proper exercise performance"
+                ],
+                answer: 1,
+                explanation: "Maintain proper body mechanics while applying manual techniques (Page 78)"
+            },
+            {
+                question: "Which term describes synergistic muscle actions that statically or dynamically hold proximal or distal body segments in appropriate positions?",
+                options: [
+                    "Muscle Strength",
+                    "Muscle Power",
+                    "Anaerobic Equilibrium",
+                    "Stability"
+                ],
+                answer: 3,
+                explanation: "Stability (Page 79)"
+            },
+            {
+                question: "The term 'aerobic fitness' is associated with:",
+                options: [
+                    "Cardiopulmonary Resistance",
+                    "Cardiopulmonary Stability",
+                    "Cardiopulmonary Strength",
+                    "Cardiopulmonary Endurance"
+                ],
+                answer: 3,
+                explanation: "Cardiopulmonary Endurance (Page 80)"
+            },
+            {
+                question: "When examining inert structures, a physical therapist uses Passive ROM (PROM) to determine all of the following EXCEPT:",
+                options: [
+                    "Limitations of motion",
+                    "Joint stability",
+                    "Muscle strength",
+                    "Soft tissue elasticity"
+                ],
+                answer: 2,
+                explanation: "Muscle strength (Page 44)"
+            }
+        ];
+
+        // Quiz state variables
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = new Array(quizData.length).fill(null);
+
+        // DOM elements
+        const quizContainer = document.getElementById('quiz-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const currentQuestionEl = document.getElementById('current-question');
+        const totalQuestionsEl = document.getElementById('total-questions');
+        const scoreEl = document.getElementById('score');
+        const totalScoreEl = document.getElementById('total-score');
+        const resultsContainer = document.getElementById('results');
+        const finalScoreEl = document.getElementById('final-score');
+        const performanceMessageEl = document.getElementById('performance-message');
+        const restartBtn = document.getElementById('restart-btn');
+
+        // Initialize quiz
+        function initQuiz() {
+            totalQuestionsEl.textContent = quizData.length;
+            totalScoreEl.textContent = quizData.length;
+            showQuestion();
+            updateProgressBar();
+            
+            // Event listeners
+            prevBtn.addEventListener('click', showPreviousQuestion);
+            nextBtn.addEventListener('click', showNextQuestion);
+            restartBtn.addEventListener('click', restartQuiz);
+        }
+
+        // Show current question
+        function showQuestion() {
+            currentQuestionEl.textContent = currentQuestion + 1;
+            scoreEl.textContent = score;
+            
+            const question = quizData[currentQuestion];
+            let optionsHTML = '';
+            
+            question.options.forEach((option, index) => {
+                let optionClass = 'option';
+                if (userAnswers[currentQuestion] === index) {
+                    optionClass += ' selected';
+                    if (index === question.answer) {
+                        optionClass += ' correct';
+                    } else {
+                        optionClass += ' incorrect';
+                    }
+                }
+                
+                optionsHTML += `
+                    <div class="${optionClass}" data-index="${index}">
+                        ${String.fromCharCode(65 + index)}) ${option}
+                    </div>
+                `;
+            });
+            
+            let feedbackHTML = '';
+            if (userAnswers[currentQuestion] !== null) {
+                const isCorrect = userAnswers[currentQuestion] === question.answer;
+                feedbackHTML = `
+                    <div class="feedback ${isCorrect ? 'correct' : 'incorrect'}">
+                        ${isCorrect ? '✓ Correct!' : '✗ Incorrect!'} 
+                        ${!isCorrect ? `Correct answer: ${String.fromCharCode(65 + question.answer)}) ${question.options[question.answer]}` : ''}
+                        <br><br>Explanation: ${question.explanation}
+                    </div>
+                `;
+            }
+            
+            quizContainer.innerHTML = `
+                <div class="question">
+                    <div class="question-number">Question ${currentQuestion + 1}/${quizData.length}</div>
+                    <div class="question-text">${question.question}</div>
+                    <div class="options">${optionsHTML}</div>
+                    ${feedbackHTML}
+                </div>
+            `;
+            
+            // Add event listeners to options
+            const optionElements = quizContainer.querySelectorAll('.option');
+            optionElements.forEach(option => {
+                option.addEventListener('click', selectOption);
+            });
+            
+            // Update navigation buttons
+            prevBtn.disabled = currentQuestion === 0;
+            nextBtn.textContent = currentQuestion === quizData.length - 1 ? 'Finish Quiz' : 'Next';
+        }
+
+        // Select an option
+        function selectOption(e) {
+            if (userAnswers[currentQuestion] !== null) return; // Already answered
+            
+            const selectedOption = e.currentTarget;
+            const selectedIndex = parseInt(selectedOption.dataset.index);
+            
+            userAnswers[currentQuestion] = selectedIndex;
+            
+            // Check if answer is correct
+            if (selectedIndex === quizData[currentQuestion].answer) {
+                score++;
+                scoreEl.textContent = score;
+            }
+            
+            showQuestion();
+            updateProgressBar();
+        }
+
+        // Show next question
+        function showNextQuestion() {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // Show previous question
+        function showPreviousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+
+        // Update progress bar
+        function updateProgressBar() {
+            const progress = ((currentQuestion + 1) / quizData.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        // Show results
+        function showResults() {
+            quizContainer.style.display = 'none';
+            document.querySelector('.navigation').style.display = 'none';
+            document.querySelector('.progress-container').style.display = 'none';
+            document.querySelector('.stats').style.display = 'none';
+            
+            finalScoreEl.textContent = score;
+            
+            // Performance message
+            const percentage = (score / quizData.length) * 100;
+            let message = '';
+            if (percentage >= 80) {
+                message = 'Excellent! You have a strong understanding of Therapeutic Modalities 1 Lecture No. 1.';
+            } else if (percentage >= 60) {
+                message = 'Good job! You have a solid grasp of the material.';
+            } else if (percentage >= 40) {
+                message = 'Not bad! Review the material and try again.';
+            } else {
+                message = 'Keep studying! Review the lectures and try again.';
+            }
+            
+            performanceMessageEl.textContent = message;
+            resultsContainer.style.display = 'block';
+        }
+
+        // Restart quiz
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            userAnswers = new Array(quizData.length).fill(null);
+            
+            quizContainer.style.display = 'block';
+            document.querySelector('.navigation').style.display = 'flex';
+            document.querySelector('.progress-container').style.display = 'block';
+            document.querySelector('.stats').style.display = 'flex';
+            resultsContainer.style.display = 'none';
+            
+            showQuestion();
+            updateProgressBar();
+        }
+
+        // Initialize the quiz when the page loads
+        window.addEventListener('load', initQuiz);
+    </script>
+</body>
+</html>

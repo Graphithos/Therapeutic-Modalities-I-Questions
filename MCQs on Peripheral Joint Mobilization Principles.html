@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCQs on Therapeutic Modalities 1 Lecture No. 3 Quiz</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #3498db;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+            font-size: 24px;
+        }
+        .author {
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        .description {
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+        .progress-container {
+            background: #ecf0f1;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            position: relative;
+            height: 10px;
+        }
+        .progress-bar {
+            height: 100%;
+            background: #3498db;
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .question {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .question-number {
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+        .question-text {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        .options {
+            display: grid;
+            grid-gap: 10px;
+        }
+        .option {
+            padding: 12px 15px;
+            background: #fff;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .option:hover {
+            background: #f1f8ff;
+            border-color: #a3d0fd;
+        }
+        .option.selected {
+            background: #d1ecf1;
+            border-color: #17a2b8;
+        }
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+        .feedback {
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+        }
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        button {
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+        button:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+        .results {
+            text-align: center;
+            padding: 30px;
+            display: none;
+        }
+        .score {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        .score-value {
+            font-size: 48px;
+            color: #3498db;
+            font-weight: bold;
+        }
+        .restart-btn {
+            margin-top: 20px;
+            background: #2ecc71;
+        }
+        .restart-btn:hover {
+            background: #27ae60;
+        }
+        .review-btn {
+            margin-top: 20px;
+            background: #f39c12;
+        }
+        .review-btn:hover {
+            background: #e67e22;
+        }
+        .review-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            display: none;
+        }
+        .review-title {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            text-align: center;
+        }
+        .review-question {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-left: 4px solid #e74c3c;
+            background: white;
+            border-radius: 4px;
+        }
+        .review-question-number {
+            font-weight: bold;
+            color: #e74c3c;
+            margin-bottom: 8px;
+        }
+        .review-question-text {
+            margin-bottom: 10px;
+        }
+        .review-answer {
+            margin-top: 8px;
+            font-weight: bold;
+        }
+        .review-correct {
+            color: #28a745;
+        }
+        .review-explanation {
+            margin-top: 5px;
+            font-style: italic;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>MCQs on Therapeutic Modalities 1 Lecture No. 3 Quiz</h1>
+            <p class="author">Dr. Samy Salem</p>
+            <p class="description">Test your knowledge of Therapeutic Modalities 1 Lecture No. 3</p>
+        </header>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="stats">
+            <div>Question: <span id="current-question">1</span>/<span id="total-questions">35</span></div>
+            <div>Score: <span id="score">0</span>/<span id="total-score">35</span></div>
+        </div>
+
+        <div id="quiz-container">
+            <!-- Questions will be inserted here by JavaScript -->
+        </div>
+
+        <div class="navigation">
+            <button id="prev-btn" disabled>Previous</button>
+            <button id="next-btn">Next</button>
+        </div>
+
+        <div id="results" class="results">
+            <div class="score">Your Score: <span class="score-value" id="final-score">0</span>/35</div>
+            <p id="performance-message"></p>
+            <button class="restart-btn" id="restart-btn">Restart Quiz</button>
+            <button class="review-btn" id="review-btn">Review Incorrect Answers</button>
+        </div>
+
+        <div id="review-section" class="review-section">
+            <h2 class="review-title">Questions Answered Incorrectly</h2>
+            <div id="incorrect-questions-list"></div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz data
+        const quizData = [
+            {
+                question: "How is mobilization defined in the introduction?",
+                options: [
+                    "A sudden, high-velocity thrust movement.",
+                    "An active movement performed quickly by the patient.",
+                    "A passive movement performed slowly by the therapist that the patient can stop.",
+                    "A movement performed only at the end range of motion."
+                ],
+                answer: 2,
+                explanation: "A passive movement performed slowly by the therapist that the patient can stop. (Page 2 in introduction PDF)"
+            },
+            {
+                question: "What is the key characteristic that distinguishes manipulation from mobilization?",
+                options: [
+                    "It is performed slowly.",
+                    "The patient can prevent the movement.",
+                    "It is a sudden, short amplitude, high-velocity thrust the patient cannot prevent.",
+                    "It is used primarily for pain reduction."
+                ],
+                answer: 2,
+                explanation: "It is a sudden, short amplitude, high-velocity thrust the patient cannot prevent. (Page 3 in introduction PDF)"
+            },
+            {
+                question: "Joint mobilization is typically applied in which joint position?",
+                options: [
+                    "Close-packed position",
+                    "Open-packed position",
+                    "Maximal compression position",
+                    "End-range physiological position"
+                ],
+                answer: 1,
+                explanation: "Open-packed position (Page 24 in main PDF)"
+            },
+            {
+                question: "Which of the following is an indication for joint mobilization?",
+                options: [
+                    "Acute inflammation",
+                    "Joint hypomobility and stiffness",
+                    "Hypermobility",
+                    "Recent fracture"
+                ],
+                answer: 1,
+                explanation: "Joint hypomobility and stiffness (Page 6 in introduction PDF)"
+            },
+            {
+                question: "A \"capsular pattern\" of restriction is best described as:",
+                options: [
+                    "A random limitation of joint movement.",
+                    "A characteristic, proportional limitation of movement due to joint capsule irritation.",
+                    "A limitation found only in non-synovial joints.",
+                    "A pattern caused solely by muscle weakness."
+                ],
+                answer: 1,
+                explanation: "A characteristic, proportional limitation of movement due to joint capsule irritation. (Page 6 in introduction PDF)"
+            },
+            {
+                question: "Which of the following is a contraindication for joint mobilization?",
+                options: [
+                    "Joint hypomobility",
+                    "Muscle tension",
+                    "Rheumatoid arthritis",
+                    "Capsular restriction"
+                ],
+                answer: 2,
+                explanation: "Rheumatoid arthritis (Page 9 in introduction PDF)"
+            },
+            {
+                question: "What is the primary neurophysiological effect of joint mobilization related to pain reduction?",
+                options: [
+                    "It stimulates nociceptors to increase pain input.",
+                    "It inhibits the transmission of pain impulses by stimulating mechanoreceptors.",
+                    "It directly blocks motor neuron output.",
+                    "It decreases proprioceptive input to the spinal cord."
+                ],
+                answer: 1,
+                explanation: "It inhibits the transmission of pain impulses by stimulating mechanoreceptors. (Page 3 in main PDF)"
+            },
+            {
+                question: "According to the gate control theory, which fiber type, when stimulated, can \"close the gate\" to pain transmission?",
+                options: [
+                    "A-beta fibers",
+                    "C-fibers",
+                    "A-delta fibers",
+                    "Nociceptive fibers"
+                ],
+                answer: 0,
+                explanation: "A-beta fibers (Page 5 in main PDF)"
+            },
+            {
+                question: "Joint mobilization can stimulate the Golgi tendon organ, leading to:",
+                options: [
+                    "Autogenic inhibition",
+                    "Muscle spasm",
+                    "Increased pain perception",
+                    "Hyperreflexia"
+                ],
+                answer: 0,
+                explanation: "Autogenic inhibition (Page 4 in main PDF)"
+            },
+            {
+                question: "Which of the following is a mechanical effect of joint mobilization?",
+                options: [
+                    "Increased pain perception",
+                    "Decreased cellular metabolism",
+                    "Increased extensibility of the joint capsule",
+                    "Formation of adhesions"
+                ],
+                answer: 2,
+                explanation: "Increased extensibility of the joint capsule (Page 6 in main PDF)"
+            },
+            {
+                question: "How does joint mobilization contribute to tissue healing?",
+                options: [
+                    "By decreasing protein synthesis",
+                    "By impeding fluid flow to cartilage",
+                    "By promoting the formation of scar tissue",
+                    "By improving matrix organization and proper collagen alignment"
+                ],
+                answer: 3,
+                explanation: "By improving matrix organization and proper collagen alignment (Page 8 in main PDF)"
+            },
+            {
+                question: "The pumping action of joint mobilization helps to:",
+                options: [
+                    "Increase joint effusion",
+                    "Improve edema removal",
+                    "Decrease ligament strength",
+                    "Reduce cellular metabolism"
+                ],
+                answer: 1,
+                explanation: "Improve edema removal (Page 7 in main PDF)"
+            },
+            {
+                question: "Flexion and extension of a joint are examples of:",
+                options: [
+                    "Accessory movements (arthrokinematics)",
+                    "Physiological movements (osteokinematics)",
+                    "Joint play movements",
+                    "Translatory movements"
+                ],
+                answer: 1,
+                explanation: "Physiological movements (osteokinematics) (Page 10 in main PDF)"
+            },
+            {
+                question: "Which of the following is an example of an accessory movement (arthrokinematics)?",
+                options: [
+                    "Abduction",
+                    "Flexion",
+                    "Slide",
+                    "Rotation"
+                ],
+                answer: 2,
+                explanation: "Slide (Page 11 in main PDF)"
+            },
+            {
+                question: "In a joint movement where new points on one articular surface meet new points on the opposing surface, resulting in an angular motion, this is known as a:",
+                options: [
+                    "Roll",
+                    "Slide",
+                    "Spin",
+                    "Compression"
+                ],
+                answer: 0,
+                explanation: "Roll (Page 16 in main PDF)"
+            },
+            {
+                question: "If the surface of the moving bone is convex, sliding occurs:",
+                options: [
+                    "In the same direction as the bone's physiological movement.",
+                    "In the opposite direction of the bone's physiological movement.",
+                    "Perpendicular to the treatment plane.",
+                    "Only during compression."
+                ],
+                answer: 1,
+                explanation: "In the opposite direction of the bone's physiological movement. (Page 20 in main PDF)"
+            },
+            {
+                question: "According to the principles of joint mobilization, the mobilizing force should be applied:",
+                options: [
+                    "As far from the joint line as possible to increase leverage.",
+                    "Close to the joint line to decrease the lever arm.",
+                    "Against the force of gravity for maximum effect.",
+                    "None of the above."
+                ],
+                answer: 1,
+                explanation: "Close to the joint line to decrease the lever arm. (Page 28 in main PDF)"
+            },
+            {
+                question: "The treatment plane for a joint is defined as a plane:",
+                options: [
+                    "Parallel to the axis of rotation.",
+                    "That is always horizontal.",
+                    "That moves with the convex member.",
+                    "Perpendicular to a line from the axis of rotation to the middle of the concave articular surface."
+                ],
+                answer: 3,
+                explanation: "Perpendicular to a line from the axis of rotation to the middle of the concave articular surface. (Page 25 in main PDF)"
+            },
+            {
+                question: "Gliding movements during mobilization occur:",
+                options: [
+                    "Perpendicular to the treatment plane.",
+                    "Parallel to the treatment plane.",
+                    "Only during traction.",
+                    "Only during compression."
+                ],
+                answer: 1,
+                explanation: "Parallel to the treatment plane. (Page 25 in main PDF)"
+            },
+            {
+                question: "According to Maitland's grades, which grade involves small amplitude, slow oscillations performed at the beginning of the range?",
+                options: [
+                    "Grade I",
+                    "Grade II",
+                    "Grade III",
+                    "Grade IV"
+                ],
+                answer: 0,
+                explanation: "Grade I (Page 35 in main PDF)"
+            },
+            {
+                question: "Which oscillatory grade is characterized by large amplitude, slow oscillations performed up to the limit of the range?",
+                options: [
+                    "Grade I",
+                    "Grade II",
+                    "Grade III",
+                    "Grade IV"
+                ],
+                answer: 2,
+                explanation: "Grade III (Page 37 in main PDF)"
+            },
+            {
+                question: "A Grade V mobilization is equivalent to a:",
+                options: [
+                    "Sustained traction grade I",
+                    "Large amplitude mid-range oscillation",
+                    "Manipulation or high-velocity thrust",
+                    "Small amplitude beginning-range oscillation"
+                ],
+                answer: 2,
+                explanation: "Manipulation or high-velocity thrust (Page 39 in main PDF)"
+            },
+            {
+                question: "Which grade of oscillatory mobilization is used when resistance limits movement in the absence of pain and spasm?",
+                options: [
+                    "Grade I",
+                    "Grade II",
+                    "Grade III",
+                    "Grade IV"
+                ],
+                answer: 3,
+                explanation: "Grade IV (Page 38 in main PDF)"
+            },
+            {
+                question: "A Grade I sustained (traction) mobilization is primarily used to:",
+                options: [
+                    "Stretch the joint capsule",
+                    "Relieve pain",
+                    "Determine joint play",
+                    "Break adhesions"
+                ],
+                answer: 1,
+                explanation: "Relieve pain (Page 40 in main PDF)"
+            },
+            {
+                question: "A Grade III sustained mobilization is used to:",
+                options: [
+                    "Relieve pain",
+                    "Determine joint play",
+                    "Stretch the joint capsule to increase joint play",
+                    "Assess end-feel"
+                ],
+                answer: 2,
+                explanation: "Stretch the joint capsule to increase joint play (Page 42 in main PDF)"
+            },
+            {
+                question: "What is the recommended duration for an oscillatory mobilization technique?",
+                options: [
+                    "20-60 seconds",
+                    "5-10 seconds",
+                    "60-90 seconds",
+                    "Over 2 minutes"
+                ],
+                answer: 2,
+                explanation: "60-90 seconds (Page 33 in main PDF)"
+            },
+            {
+                question: "What should be assessed both BEFORE and AFTER mobilization treatment?",
+                options: [
+                    "Only the patient's pain level",
+                    "Physiological and accessory movement",
+                    "Only the quality of motion",
+                    "Only the end-feel"
+                ],
+                answer: 1,
+                explanation: "Physiological and accessory movement (Page 29 in main PDF)"
+            },
+            {
+                question: "When applying mobilization principles, one bone is stabilized while the other is mobilized. Which bone is usually stabilized?",
+                options: [
+                    "The proximal bone",
+                    "The distal bone",
+                    "The smaller bone",
+                    "The more painful bone"
+                ],
+                answer: 0,
+                explanation: "The proximal bone (Page 27 in main PDF)"
+            },
+            {
+                question: "Which accessory movement involves one point on a moving articular surface contacting new points on the opposing surface?",
+                options: [
+                    "Spin",
+                    "Roll",
+                    "Slide",
+                    "Compression"
+                ],
+                answer: 2,
+                explanation: "Slide (Page 18 in main PDF)"
+            },
+            {
+                question: "The accessory movement that results in decreased space between articular surfaces is:",
+                options: [
+                    "Traction",
+                    "Compression",
+                    "Spin",
+                    "Glide"
+                ],
+                answer: 1,
+                explanation: "Compression (Page 14 in main PDF)"
+            },
+            {
+                question: "The movement where one point on both articulating surfaces remains in contact is called:",
+                options: [
+                    "Rolling",
+                    "Sliding",
+                    "Distraction",
+                    "Spinning"
+                ],
+                answer: 3,
+                explanation: "Spinning (Page 12 in main PDF)"
+            },
+            {
+                question: "Which of the following is a benefit of the pumping action created by joint movement?",
+                options: [
+                    "Increased formation of chemical pain mediators",
+                    "Decreased ligament strength",
+                    "Increased joint effusion",
+                    "Removal of waste products and chemical mediators of pain"
+                ],
+                answer: 3,
+                explanation: "Removal of waste products and chemical mediators of pain (Page 7 in main PDF)"
+            },
+            {
+                question: "The \"close-packed position\" of a joint is characterized by:",
+                options: [
+                    "A lax capsule and ligaments",
+                    "Minimal contact between articular surfaces",
+                    "Maximal contact and compression with taut ligaments and capsule",
+                    "The position used for joint mobilization"
+                ],
+                answer: 2,
+                explanation: "Maximal contact and compression with taut ligaments and capsule (Page 24 in main PDF)"
+            },
+            {
+                question: "A key principle during mobilization is to stop the treatment if:",
+                options: [
+                    "The patient feels completely relaxed",
+                    "It is too painful",
+                    "The therapist feels tired",
+                    "Five minutes have passed"
+                ],
+                answer: 1,
+                explanation: "It is too painful (Page 28 in main PDF)"
+            },
+            {
+                question: "The convex/concave rule is used to determine the:",
+                options: [
+                    "Direction of the mobilization glide",
+                    "Duration of the mobilization",
+                    "Grade of the oscillation",
+                    "Position of the patient"
+                ],
+                answer: 0,
+                explanation: "Direction of the mobilization glide (Page 20 in main PDF)"
+            }
+        ];
+
+        // Quiz state variables
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = new Array(quizData.length).fill(null);
+        let incorrectQuestions = [];
+
+        // DOM elements
+        const quizContainer = document.getElementById('quiz-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const currentQuestionEl = document.getElementById('current-question');
+        const totalQuestionsEl = document.getElementById('total-questions');
+        const scoreEl = document.getElementById('score');
+        const totalScoreEl = document.getElementById('total-score');
+        const resultsContainer = document.getElementById('results');
+        const finalScoreEl = document.getElementById('final-score');
+        const performanceMessageEl = document.getElementById('performance-message');
+        const restartBtn = document.getElementById('restart-btn');
+        const reviewBtn = document.getElementById('review-btn');
+        const reviewSection = document.getElementById('review-section');
+        const incorrectQuestionsList = document.getElementById('incorrect-questions-list');
+
+        // Initialize quiz
+        function initQuiz() {
+            totalQuestionsEl.textContent = quizData.length;
+            totalScoreEl.textContent = quizData.length;
+            showQuestion();
+            updateProgressBar();
+            
+            // Event listeners
+            prevBtn.addEventListener('click', showPreviousQuestion);
+            nextBtn.addEventListener('click', showNextQuestion);
+            restartBtn.addEventListener('click', restartQuiz);
+            reviewBtn.addEventListener('click', showIncorrectQuestions);
+        }
+
+        // Show current question
+        function showQuestion() {
+            currentQuestionEl.textContent = currentQuestion + 1;
+            scoreEl.textContent = score;
+            
+            const question = quizData[currentQuestion];
+            let optionsHTML = '';
+            
+            question.options.forEach((option, index) => {
+                let optionClass = 'option';
+                if (userAnswers[currentQuestion] === index) {
+                    optionClass += ' selected';
+                    if (index === question.answer) {
+                        optionClass += ' correct';
+                    } else {
+                        optionClass += ' incorrect';
+                    }
+                }
+                
+                optionsHTML += `
+                    <div class="${optionClass}" data-index="${index}">
+                        ${String.fromCharCode(65 + index)}) ${option}
+                    </div>
+                `;
+            });
+            
+            let feedbackHTML = '';
+            if (userAnswers[currentQuestion] !== null) {
+                const isCorrect = userAnswers[currentQuestion] === question.answer;
+                feedbackHTML = `
+                    <div class="feedback ${isCorrect ? 'correct' : 'incorrect'}">
+                        ${isCorrect ? '✓ Correct!' : '✗ Incorrect!'} 
+                        ${!isCorrect ? `Correct answer: ${String.fromCharCode(65 + question.answer)}) ${question.options[question.answer]}` : ''}
+                        <br><br>Explanation: ${question.explanation}
+                    </div>
+                `;
+            }
+            
+            quizContainer.innerHTML = `
+                <div class="question">
+                    <div class="question-number">Question ${currentQuestion + 1}/${quizData.length}</div>
+                    <div class="question-text">${question.question}</div>
+                    <div class="options">${optionsHTML}</div>
+                    ${feedbackHTML}
+                </div>
+            `;
+            
+            // Add event listeners to options
+            const optionElements = quizContainer.querySelectorAll('.option');
+            optionElements.forEach(option => {
+                option.addEventListener('click', selectOption);
+            });
+            
+            // Update navigation buttons
+            prevBtn.disabled = currentQuestion === 0;
+            nextBtn.textContent = currentQuestion === quizData.length - 1 ? 'Finish Quiz' : 'Next';
+        }
+
+        // Select an option
+        function selectOption(e) {
+            if (userAnswers[currentQuestion] !== null) return; // Already answered
+            
+            const selectedOption = e.currentTarget;
+            const selectedIndex = parseInt(selectedOption.dataset.index);
+            
+            userAnswers[currentQuestion] = selectedIndex;
+            
+            // Check if answer is correct
+            if (selectedIndex === quizData[currentQuestion].answer) {
+                score++;
+                scoreEl.textContent = score;
+            } else {
+                // Add to incorrect questions list
+                incorrectQuestions.push({
+                    question: quizData[currentQuestion].question,
+                    userAnswer: selectedIndex,
+                    correctAnswer: quizData[currentQuestion].answer,
+                    options: quizData[currentQuestion].options,
+                    explanation: quizData[currentQuestion].explanation,
+                    questionNumber: currentQuestion + 1
+                });
+            }
+            
+            showQuestion();
+            updateProgressBar();
+        }
+
+        // Show next question
+        function showNextQuestion() {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // Show previous question
+        function showPreviousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+
+        // Update progress bar
+        function updateProgressBar() {
+            const progress = ((currentQuestion + 1) / quizData.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        // Show results
+        function showResults() {
+            quizContainer.style.display = 'none';
+            document.querySelector('.navigation').style.display = 'none';
+            document.querySelector('.progress-container').style.display = 'none';
+            document.querySelector('.stats').style.display = 'none';
+            
+            finalScoreEl.textContent = score;
+            
+            // Performance message
+            const percentage = (score / quizData.length) * 100;
+            let message = '';
+            if (percentage >= 80) {
+                message = 'Excellent! You have a strong understanding of Therapeutic Modalities 1 Lecture No. 3.';
+            } else if (percentage >= 60) {
+                message = 'Good job! You have a solid grasp of the material.';
+            } else if (percentage >= 40) {
+                message = 'Not bad! Review the material and try again.';
+            } else {
+                message = 'Keep studying! Review the lectures and try again.';
+            }
+            
+            performanceMessageEl.textContent = message;
+            resultsContainer.style.display = 'block';
+            
+            // Show review button only if there are incorrect answers
+            if (incorrectQuestions.length > 0) {
+                reviewBtn.style.display = 'inline-block';
+            } else {
+                reviewBtn.style.display = 'none';
+            }
+        }
+
+        // Show incorrect questions
+        function showIncorrectQuestions() {
+            resultsContainer.style.display = 'none';
+            reviewSection.style.display = 'block';
+            
+            let incorrectHTML = '';
+            incorrectQuestions.forEach((item, index) => {
+                incorrectHTML += `
+                    <div class="review-question">
+                        <div class="review-question-number">Question ${item.questionNumber}</div>
+                        <div class="review-question-text">${item.question}</div>
+                        <div>Your answer: ${String.fromCharCode(65 + item.userAnswer)}) ${item.options[item.userAnswer]}</div>
+                        <div class="review-answer review-correct">Correct answer: ${String.fromCharCode(65 + item.correctAnswer)}) ${item.options[item.correctAnswer]}</div>
+                        <div class="review-explanation">${item.explanation}</div>
+                    </div>
+                `;
+            });
+            
+            incorrectQuestionsList.innerHTML = incorrectHTML;
+        }
+
+        // Restart quiz
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            userAnswers = new Array(quizData.length).fill(null);
+            incorrectQuestions = [];
+            
+            quizContainer.style.display = 'block';
+            document.querySelector('.navigation').style.display = 'flex';
+            document.querySelector('.progress-container').style.display = 'block';
+            document.querySelector('.stats').style.display = 'flex';
+            resultsContainer.style.display = 'none';
+            reviewSection.style.display = 'none';
+            
+            showQuestion();
+            updateProgressBar();
+        }
+
+        // Initialize the quiz when the page loads
+        window.addEventListener('load', initQuiz);
+    </script>
+</body>
+</html>

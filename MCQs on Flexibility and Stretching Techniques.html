@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Therapeutic Modalities 1 Lecture No. 2 MCQs Quiz</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #3498db;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        .author {
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        .description {
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+        .progress-container {
+            background: #ecf0f1;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            position: relative;
+            height: 10px;
+        }
+        .progress-bar {
+            height: 100%;
+            background: #3498db;
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .question {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .question-number {
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+        .question-text {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        .options {
+            display: grid;
+            grid-gap: 10px;
+        }
+        .option {
+            padding: 12px 15px;
+            background: #fff;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .option:hover {
+            background: #f1f8ff;
+            border-color: #a3d0fd;
+        }
+        .option.selected {
+            background: #d1ecf1;
+            border-color: #17a2b8;
+        }
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+        .feedback {
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+        }
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        button {
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+        button:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+        .results {
+            text-align: center;
+            padding: 30px;
+            display: none;
+        }
+        .score {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        .score-value {
+            font-size: 48px;
+            color: #3498db;
+            font-weight: bold;
+        }
+        .restart-btn {
+            margin-top: 20px;
+            background: #2ecc71;
+        }
+        .restart-btn:hover {
+            background: #27ae60;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Therapeutic Modalities 1 Lecture No. 2 MCQs Quiz</h1>
+            <p class="author">Dr. Samy Salem</p>
+            <p class="description">Test your knowledge of Therapeutic Modalities 1 Lecture No. 2</p>
+        </header>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="stats">
+            <div>Question: <span id="current-question">1</span>/<span id="total-questions">35</span></div>
+            <div>Score: <span id="score">0</span>/<span id="total-score">35</span></div>
+        </div>
+
+        <div id="quiz-container">
+            <!-- Questions will be inserted here by JavaScript -->
+        </div>
+
+        <div class="navigation">
+            <button id="prev-btn" disabled>Previous</button>
+            <button id="next-btn">Next</button>
+        </div>
+
+        <div id="results" class="results">
+            <div class="score">Your Score: <span class="score-value" id="final-score">0</span>/35</div>
+            <p id="performance-message"></p>
+            <button class="restart-btn" id="restart-btn">Restart Quiz</button>
+        </div>
+    </div>
+
+    <script>
+        // Quiz data
+        const quizData = [
+            {
+                question: "What is the primary therapeutic goal of stretching?",
+                options: [
+                    "To strengthen muscles",
+                    "To lengthen pathologically shortened soft tissue and increase ROM",
+                    "To improve cardiovascular endurance",
+                    "To reduce body fat"
+                ],
+                answer: 1,
+                explanation: "To lengthen pathologically shortened soft tissue and increase ROM (Page 28)"
+            },
+            {
+                question: "Flexibility is defined as the ability to move a joint:",
+                options: [
+                    "With maximum strength",
+                    "Against high resistance",
+                    "Smoothly and easily through an unrestricted, pain-free ROM",
+                    "Only in a gravity-minimized plane"
+                ],
+                answer: 2,
+                explanation: "Smoothly and easily through an unrestricted, pain-free ROM (Page 5)"
+            },
+            {
+                question: "Dynamic flexibility, or active ROM, is dependent on:",
+                options: [
+                    "The force of the agonist muscle and the extensibility of the antagonist muscle",
+                    "The temperature of the environment",
+                    "The amount of body fat",
+                    "The integrity of the joint cartilage only"
+                ],
+                answer: 0,
+                explanation: "The force of the agonist muscle and the extensibility of the antagonist muscle (Page 6)"
+            },
+            {
+                question: "Which of the following is a prerequisite for dynamic flexibility but does not ensure it?",
+                options: [
+                    "Muscle strength",
+                    "Passive flexibility",
+                    "Joint integrity",
+                    "Proper muscle balance"
+                ],
+                answer: 1,
+                explanation: "Passive flexibility (Page 7)"
+            },
+            {
+                question: "Overstretching can lead to:",
+                options: [
+                    "Increased bone density",
+                    "Joint instability",
+                    "Muscle hypertrophy",
+                    "Decreased body temperature"
+                ],
+                answer: 1,
+                explanation: "Joint instability (Page 9)"
+            },
+            {
+                question: "Hypomobility refers to:",
+                options: [
+                    "Excessive joint motion",
+                    "Decreased mobility or restricted motion",
+                    "Normal joint range of motion",
+                    "Pain-free movement"
+                ],
+                answer: 1,
+                explanation: "Decreased mobility or restricted motion (Page 10)"
+            },
+            {
+                question: "A key difference between 'shortness' and 'contracture' is that contracture implies:",
+                options: [
+                    "A partial loss of motion",
+                    "Increased flexibility",
+                    "Muscle hypertrophy",
+                    "An almost complete loss of motion"
+                ],
+                answer: 3,
+                explanation: "An almost complete loss of motion (Page 21, 22)"
+            },
+            {
+                question: "Which of the following is NOT a factor affecting flexibility?",
+                options: [
+                    "Joint structure",
+                    "Age and gender",
+                    "Blood type",
+                    "Temperature"
+                ],
+                answer: 2,
+                explanation: "Blood type (Page 8)"
+            },
+            {
+                question: "Prolonged immobilization of a muscle in a shortened position leads to:",
+                options: [
+                    "Increased tissue extensibility",
+                    "Muscle hypertrophy",
+                    "Increased number of myofibrils",
+                    "Muscle atrophy and weakness"
+                ],
+                answer: 3,
+                explanation: "Muscle atrophy and weakness (Page 17)"
+            },
+            {
+                question: "Which of these is an EXTRINSIC factor for restricted motion?",
+                options: [
+                    "Pain",
+                    "Joint inflammation",
+                    "Skin disorders",
+                    "Casts and splints"
+                ],
+                answer: 3,
+                explanation: "Casts and splints (Page 11)"
+            },
+            {
+                question: "Which of the following is an INTRINSIC factor for restricted motion?",
+                options: [
+                    "Skeletal traction",
+                    "Bony block",
+                    "Confinement to a wheelchair",
+                    "Habitual faulty postures"
+                ],
+                answer: 1,
+                explanation: "Bony block (Page 11, 16)"
+            },
+            {
+                question: "In connective tissue, which component is primarily responsible for strength and stiffness, resisting tensile deformation?",
+                options: [
+                    "Collagen fibers",
+                    "Elastin fibers",
+                    "Ground substance",
+                    "Muscle spindles"
+                ],
+                answer: 0,
+                explanation: "Collagen fibers (Page 25)"
+            },
+            {
+                question: "Which type of tissue can resist the greatest tensile load due to its parallel collagen fibers?",
+                options: [
+                    "Skin",
+                    "Ligaments",
+                    "Tendons",
+                    "Fasciae"
+                ],
+                answer: 2,
+                explanation: "Tendons (Page 26)"
+            },
+            {
+                question: "On the stress-strain curve, the region where considerable deformation occurs without much force is the:",
+                options: [
+                    "Plastic range",
+                    "Elastic range",
+                    "Toe region",
+                    "Necking region"
+                ],
+                answer: 2,
+                explanation: "Toe region (Page 33)"
+            },
+            {
+                question: "The range in which tissue has permanent deformation after the stress is released is the:",
+                options: [
+                    "Plastic range",
+                    "Toe region",
+                    "Elastic range",
+                    "Physiological barrier"
+                ],
+                answer: 0,
+                explanation: "Plastic range (Page 36)"
+            },
+            {
+                question: "What phenomenon occurs when a load is applied for an extended period and the tissue elongates, not returning to its original length?",
+                options: [
+                    "Stress-relaxation",
+                    "Elasticity",
+                    "Creep",
+                    "Failure"
+                ],
+                answer: 2,
+                explanation: "Creep (Page 31)"
+            },
+            {
+                question: "What phenomenon occurs when a stretch force is applied and the tissue length is kept constant, leading to a decrease in tension within the tissue?",
+                options: [
+                    "Creep",
+                    "Plastic deformation",
+                    "Stress-relaxation",
+                    "Elastic rebound"
+                ],
+                answer: 2,
+                explanation: "Stress-relaxation (Page 32)"
+            },
+            {
+                question: "A Grade II ligament strain corresponds to:",
+                options: [
+                    "Rupture of a few fibers",
+                    "A complete tear",
+                    "No fiber damage",
+                    "Rupture of a greater number of fibers, resulting in a partial tear"
+                ],
+                answer: 3,
+                explanation: "Rupture of a greater number of fibers, resulting in a partial tear (Page 39)"
+            },
+            {
+                question: "The ability of soft tissue to return to its pre-stretch length immediately after a short-duration stretch is removed is called:",
+                options: [
+                    "Plasticity",
+                    "Elasticity",
+                    "Creep",
+                    "Stress-relaxation"
+                ],
+                answer: 1,
+                explanation: "Elasticity (Page 41)"
+            },
+            {
+                question: "The tendency of soft tissue to assume a new, greater length after the stretch force is removed is called:",
+                options: [
+                    "Plastic deformation",
+                    "Elastic deformation",
+                    "The stretch reflex",
+                    "Autogenic inhibition"
+                ],
+                answer: 0,
+                explanation: "Plastic deformation (Page 42)"
+            },
+            {
+                question: "Stretching into the plastic range leads to a permanent increase in length due to:",
+                options: [
+                    "The muscle spindle reflex",
+                    "An increased number of sarcomeres in series",
+                    "A decrease in collagen fibers",
+                    "Activation of the Golgi Tendon Organ"
+                ],
+                answer: 1,
+                explanation: "An increased number of sarcomeres in series (Page 45)"
+            },
+            {
+                question: "The Golgi Tendon Organ (GTO) responds to increased muscle tension and causes:",
+                options: [
+                    "A reflexive contraction in the agonist muscle",
+                    "Reciprocal inhibition",
+                    "The stretch reflex",
+                    "Autogenic inhibition"
+                ],
+                answer: 3,
+                explanation: "Autogenic inhibition (Page 62)"
+            },
+            {
+                question: "The muscle spindle is sensitive to changes in muscle length and velocity, and its activation causes:",
+                options: [
+                    "Autogenic inhibition",
+                    "The stretch reflex (contraction in the agonist)",
+                    "Relaxation in the agonist muscle",
+                    "None of the above"
+                ],
+                answer: 1,
+                explanation: "The stretch reflex (contraction in the agonist) (Page 63)"
+            },
+            {
+                question: "Which type of stretching involves getting into a position and holding it for a specific amount of time, typically 10-30 seconds?",
+                options: [
+                    "Ballistic Stretching",
+                    "Dynamic Stretching",
+                    "Static Stretching",
+                    "PNF Stretching"
+                ],
+                answer: 2,
+                explanation: "Static Stretching (Page 51)"
+            },
+            {
+                question: "A major disadvantage of ballistic stretching is that it:",
+                options: [
+                    "Takes too long to perform",
+                    "Does not promote tissue adaptation and can cause injury",
+                    "Is not effective for increasing ROM",
+                    "Requires a partner"
+                ],
+                answer: 1,
+                explanation: "Does not promote tissue adaptation and can cause injury (Page 58)"
+            },
+            {
+                question: "In the 'Hold-Relax' PNF technique, the pre-stretch isometric contraction of the tight muscle leads to relaxation via:",
+                options: [
+                    "Autogenic Inhibition",
+                    "Reciprocal Inhibition",
+                    "The Stretch Reflex",
+                    "Muscle Spindle Activation"
+                ],
+                answer: 0,
+                explanation: "Autogenic Inhibition (Page 66)"
+            },
+            {
+                question: "The 'Slow Reversal Hold Relax' PNF technique uses contraction of the agonist muscle to cause relaxation in the tight antagonist muscle through:",
+                options: [
+                    "Autogenic Inhibition",
+                    "Reciprocal Inhibition",
+                    "Stress-Relaxation",
+                    "Creep"
+                ],
+                answer: 1,
+                explanation: "Reciprocal Inhibition (Page 67)"
+            },
+            {
+                question: "Which of the following is a contraindication for stretching?",
+                options: [
+                    "Muscle spasm",
+                    "Post-immobilization stiffness",
+                    "Recent fracture",
+                    "Healed burn scars"
+                ],
+                answer: 2,
+                explanation: "Recent fracture (Page 48)"
+            },
+            {
+                question: "A goal of stretching exercises is to:",
+                options: [
+                    "Increase synovial effusion",
+                    "Promote bone growth",
+                    "Immediately strengthen muscles",
+                    "Prevent irreversible contractures"
+                ],
+                answer: 3,
+                explanation: "Prevent irreversible contractures (Page 49)"
+            },
+            {
+                question: "Which type of stretching uses a partner or equipment to move the joint without patient contribution?",
+                options: [
+                    "Self Stretching",
+                    "Passive Stretching",
+                    "Ballistic Stretching",
+                    "Dynamic Stretching"
+                ],
+                answer: 1,
+                explanation: "Passive Stretching (Page 53)"
+            },
+            {
+                question: "Mechanical passive stretching typically involves applying a low-intensity force for:",
+                options: [
+                    "10-30 seconds",
+                    "20-30 minutes",
+                    "1-2 minutes",
+                    "5-10 seconds"
+                ],
+                answer: 1,
+                explanation: "20-30 minutes (Page 55)"
+            },
+            {
+                question: "Which of the following is an indication for stretching?",
+                options: [
+                    "Bony block limiting motion",
+                    "Synovial effusion",
+                    "Healed burn scars",
+                    "Recent dislocation"
+                ],
+                answer: 2,
+                explanation: "Healed burn scars (Page 47)"
+            },
+            {
+                question: "Stretching is contraindicated in all of the following situations EXCEPT:",
+                options: [
+                    "Post-immobilization stiffness",
+                    "Unhealed scars",
+                    "Osteoporosis",
+                    "Hemarthrosis"
+                ],
+                answer: 0,
+                explanation: "Post-immobilization stiffness (Page 47, 48)"
+            },
+            {
+                question: "The therapist must be cautious during stretching to avoid the 'necking' region of the stress-strain curve because it indicates:",
+                options: [
+                    "The tissue is in the safe, elastic range",
+                    "The tissue is weakening and may tear completely",
+                    "The stretch reflex is being activated",
+                    "Autogenic inhibition is occurring"
+                ],
+                answer: 1,
+                explanation: "The tissue is weakening and may tear completely (Page 37)"
+            },
+            {
+                question: "In manual passive stretch, the patient must be:",
+                options: [
+                    "Actively contracting the antagonist muscle",
+                    "Performing bouncing movements",
+                    "In a cold environment to prevent overheating",
+                    "As relaxed as possible"
+                ],
+                answer: 3,
+                explanation: "As relaxed as possible (Page 54)"
+            }
+        ];
+
+        // Quiz state variables
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = new Array(quizData.length).fill(null);
+
+        // DOM elements
+        const quizContainer = document.getElementById('quiz-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const currentQuestionEl = document.getElementById('current-question');
+        const totalQuestionsEl = document.getElementById('total-questions');
+        const scoreEl = document.getElementById('score');
+        const totalScoreEl = document.getElementById('total-score');
+        const resultsContainer = document.getElementById('results');
+        const finalScoreEl = document.getElementById('final-score');
+        const performanceMessageEl = document.getElementById('performance-message');
+        const restartBtn = document.getElementById('restart-btn');
+
+        // Initialize quiz
+        function initQuiz() {
+            totalQuestionsEl.textContent = quizData.length;
+            totalScoreEl.textContent = quizData.length;
+            showQuestion();
+            updateProgressBar();
+            
+            // Event listeners
+            prevBtn.addEventListener('click', showPreviousQuestion);
+            nextBtn.addEventListener('click', showNextQuestion);
+            restartBtn.addEventListener('click', restartQuiz);
+        }
+
+        // Show current question
+        function showQuestion() {
+            currentQuestionEl.textContent = currentQuestion + 1;
+            scoreEl.textContent = score;
+            
+            const question = quizData[currentQuestion];
+            let optionsHTML = '';
+            
+            question.options.forEach((option, index) => {
+                let optionClass = 'option';
+                if (userAnswers[currentQuestion] === index) {
+                    optionClass += ' selected';
+                    if (index === question.answer) {
+                        optionClass += ' correct';
+                    } else {
+                        optionClass += ' incorrect';
+                    }
+                }
+                
+                optionsHTML += `
+                    <div class="${optionClass}" data-index="${index}">
+                        ${String.fromCharCode(65 + index)}) ${option}
+                    </div>
+                `;
+            });
+            
+            let feedbackHTML = '';
+            if (userAnswers[currentQuestion] !== null) {
+                const isCorrect = userAnswers[currentQuestion] === question.answer;
+                feedbackHTML = `
+                    <div class="feedback ${isCorrect ? 'correct' : 'incorrect'}">
+                        ${isCorrect ? '✓ Correct!' : '✗ Incorrect!'} 
+                        ${!isCorrect ? `Correct answer: ${String.fromCharCode(65 + question.answer)}) ${question.options[question.answer]}` : ''}
+                        <br><br>Explanation: ${question.explanation}
+                    </div>
+                `;
+            }
+            
+            quizContainer.innerHTML = `
+                <div class="question">
+                    <div class="question-number">Question ${currentQuestion + 1}/${quizData.length}</div>
+                    <div class="question-text">${question.question}</div>
+                    <div class="options">${optionsHTML}</div>
+                    ${feedbackHTML}
+                </div>
+            `;
+            
+            // Add event listeners to options
+            const optionElements = quizContainer.querySelectorAll('.option');
+            optionElements.forEach(option => {
+                option.addEventListener('click', selectOption);
+            });
+            
+            // Update navigation buttons
+            prevBtn.disabled = currentQuestion === 0;
+            nextBtn.textContent = currentQuestion === quizData.length - 1 ? 'Finish Quiz' : 'Next';
+        }
+
+        // Select an option
+        function selectOption(e) {
+            if (userAnswers[currentQuestion] !== null) return; // Already answered
+            
+            const selectedOption = e.currentTarget;
+            const selectedIndex = parseInt(selectedOption.dataset.index);
+            
+            userAnswers[currentQuestion] = selectedIndex;
+            
+            // Check if answer is correct
+            if (selectedIndex === quizData[currentQuestion].answer) {
+                score++;
+                scoreEl.textContent = score;
+            }
+            
+            showQuestion();
+            updateProgressBar();
+        }
+
+        // Show next question
+        function showNextQuestion() {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // Show previous question
+        function showPreviousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+
+        // Update progress bar
+        function updateProgressBar() {
+            const progress = ((currentQuestion + 1) / quizData.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        // Show results
+        function showResults() {
+            quizContainer.style.display = 'none';
+            document.querySelector('.navigation').style.display = 'none';
+            document.querySelector('.progress-container').style.display = 'none';
+            document.querySelector('.stats').style.display = 'none';
+            
+            finalScoreEl.textContent = score;
+            
+            // Performance message
+            const percentage = (score / quizData.length) * 100;
+            let message = '';
+            if (percentage >= 80) {
+                message = 'Excellent! You have a strong understanding of Therapeutic Modalities 1 Lecture No. 2.';
+            } else if (percentage >= 60) {
+                message = 'Good job! You have a solid grasp of the material.';
+            } else if (percentage >= 40) {
+                message = 'Not bad! Review the material and try again.';
+            } else {
+                message = 'Keep studying! Review the lectures and try again.';
+            }
+            
+            performanceMessageEl.textContent = message;
+            resultsContainer.style.display = 'block';
+        }
+
+        // Restart quiz
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            userAnswers = new Array(quizData.length).fill(null);
+            
+            quizContainer.style.display = 'block';
+            document.querySelector('.navigation').style.display = 'flex';
+            document.querySelector('.progress-container').style.display = 'block';
+            document.querySelector('.stats').style.display = 'flex';
+            resultsContainer.style.display = 'none';
+            
+            showQuestion();
+            updateProgressBar();
+        }
+
+        // Initialize the quiz when the page loads
+        window.addEventListener('load', initQuiz);
+    </script>
+</body>
+</html>

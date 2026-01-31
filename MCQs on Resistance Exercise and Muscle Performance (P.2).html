@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCQs on Therapeutic Modalities Lecture No. 4 (P.2) Quiz</title>
+    <style>
+        :root {
+            --bg-color: #f5f7fa;
+            --container-bg: white;
+            --text-color: #333;
+            --border-color: #ddd;
+            --primary-color: #3498db;
+            --header-color: #2c3e50;
+            --secondary-text: #7f8c8d;
+            --progress-bg: #ecf0f1;
+            --question-bg: #f8f9fa;
+            --option-bg: #fff;
+            --option-hover: #f1f8ff;
+            --option-selected: #d1ecf1;
+            --correct-bg: #d4edda;
+            --correct-border: #28a745;
+            --incorrect-bg: #f8d7da;
+            --incorrect-border: #dc3545;
+            --button-bg: #3498db;
+            --button-hover: #2980b9;
+            --button-disabled: #bdc3c7;
+            --restart-bg: #2ecc71;
+            --restart-hover: #27ae60;
+            --review-bg: #f39c12;
+            --review-hover: #e67e22;
+            --toggle-bg: #ecf0f1;
+            --toggle-slider: white;
+            --toggle-text: #7f8c8d;
+        }
+
+        .dark-mode {
+            --bg-color: #1a1a2e;
+            --container-bg: #16213e;
+            --text-color: #e6e6e6;
+            --border-color: #394867;
+            --primary-color: #4cc9f0;
+            --header-color: #e6e6e6;
+            --secondary-text: #a9a9a9;
+            --progress-bg: #394867;
+            --question-bg: #1f4068;
+            --option-bg: #16213e;
+            --option-hover: #1f4068;
+            --option-selected: #1f4068;
+            --correct-bg: #2d5a2d;
+            --correct-border: #4caf50;
+            --incorrect-bg: #5a2d2d;
+            --incorrect-border: #f44336;
+            --button-bg: #4cc9f0;
+            --button-hover: #3aa8d0;
+            --button-disabled: #5d6d7e;
+            --restart-bg: #2ecc71;
+            --restart-hover: #27ae60;
+            --review-bg: #f39c12;
+            --review-hover: #e67e22;
+            --toggle-bg: #394867;
+            --toggle-slider: #4cc9f0;
+            --toggle-text: #e6e6e6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--container-bg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--primary-color);
+            position: relative;
+        }
+        h1 {
+            color: var(--header-color);
+            margin-bottom: 5px;
+            font-size: 24px;
+            transition: color 0.3s;
+        }
+        .author {
+            color: var(--secondary-text);
+            font-style: italic;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        .description {
+            color: var(--secondary-text);
+            margin-bottom: 20px;
+            transition: color 0.3s;
+        }
+        .theme-toggle {
+            position: absolute;
+            top: 35px; /* Adjusted to align with author name */
+            right: 0;
+            display: flex;
+            align-items: center;
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 120px;
+            height: 34px;
+        }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--toggle-bg);
+            transition: .4s;
+            border-radius: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 10px;
+            font-size: 12px;
+            font-weight: bold;
+            color: var(--toggle-text);
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 60px;
+            left: 4px;
+            bottom: 4px;
+            background-color: var(--toggle-slider);
+            transition: .4s;
+            border-radius: 34px;
+            z-index: 1;
+        }
+        .slider-text {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+        }
+        .light-text, .dark-text {
+            transition: opacity 0.3s;
+        }
+        .dark-mode .light-text {
+            opacity: 0.5;
+        }
+        .light-text {
+            opacity: 0.5;
+        }
+        .dark-mode .dark-text {
+            opacity: 1;
+        }
+        .dark-text {
+            opacity: 0.5;
+        }
+        input:checked + .slider:before {
+            transform: translateX(52px);
+        }
+        .progress-container {
+            background: var(--progress-bg);
+            border-radius: 5px;
+            margin-bottom: 20px;
+            position: relative;
+            height: 10px;
+            transition: background-color 0.3s;
+        }
+        .progress-bar {
+            height: 100%;
+            background: var(--primary-color);
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.3s ease, background-color 0.3s;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: var(--header-color);
+            transition: color 0.3s;
+        }
+        .question {
+            background: var(--question-bg);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: background-color 0.3s;
+        }
+        .question-number {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        .question-text {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        .options {
+            display: grid;
+            grid-gap: 10px;
+        }
+        .option {
+            padding: 12px 15px;
+            background: var(--option-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .option:hover {
+            background: var(--option-hover);
+            border-color: var(--primary-color);
+        }
+        .option.selected {
+            background: var(--option-selected);
+            border-color: var(--primary-color);
+        }
+        .option.correct {
+            background: var(--correct-bg);
+            border-color: var(--correct-border);
+        }
+        .option.incorrect {
+            background: var(--incorrect-bg);
+            border-color: var(--incorrect-border);
+        }
+        .feedback {
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+        }
+        .feedback.correct {
+            background: var(--correct-bg);
+            color: var(--text-color);
+            border: 1px solid var(--correct-border);
+            display: block;
+        }
+        .feedback.incorrect {
+            background: var(--incorrect-bg);
+            color: var(--text-color);
+            border: 1px solid var(--incorrect-border);
+            display: block;
+        }
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        button {
+            padding: 10px 20px;
+            background: var(--button-bg);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: var(--button-hover);
+        }
+        button:disabled {
+            background: var(--button-disabled);
+            cursor: not-allowed;
+        }
+        .results {
+            text-align: center;
+            padding: 30px;
+            display: none;
+        }
+        .score {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--header-color);
+        }
+        .score-value {
+            font-size: 48px;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        .restart-btn {
+            margin-top: 20px;
+            background: var(--restart-bg);
+        }
+        .restart-btn:hover {
+            background: var(--restart-hover);
+        }
+        .review-btn {
+            margin-top: 20px;
+            background: var(--review-bg);
+        }
+        .review-btn:hover {
+            background: var(--review-hover);
+        }
+        .review-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: var(--question-bg);
+            border-radius: 8px;
+            display: none;
+        }
+        .review-title {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--header-color);
+            text-align: center;
+        }
+        .review-question {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-left: 4px solid var(--incorrect-border);
+            background: var(--container-bg);
+            border-radius: 4px;
+        }
+        .review-question-number {
+            font-weight: bold;
+            color: var(--incorrect-border);
+            margin-bottom: 8px;
+        }
+        .review-question-text {
+            margin-bottom: 10px;
+        }
+        .review-answer {
+            margin-top: 8px;
+            font-weight: bold;
+        }
+        .review-correct {
+            color: var(--correct-border);
+        }
+        .review-explanation {
+            margin-top: 5px;
+            font-style: italic;
+            color: var(--secondary-text);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>MCQs on Therapeutic Modalities Lecture No. 4 (P.2) Quiz</h1>
+            <p class="author">Dr. Samy Salem</p>
+            <p class="description">Test your knowledge of Therapeutic Modalities Lecture No. 4 (P.2)</p>
+            <div class="theme-toggle">
+                <label class="switch">
+                    <input type="checkbox" id="dark-mode-toggle">
+                    <span class="slider">
+                        <div class="slider-text">
+                            <span class="light-text">Light</span>
+                            <span class="dark-text">Dark</span>
+                        </div>
+                    </span>
+                </label>
+            </div>
+        </header>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="stats">
+            <div>Question: <span id="current-question">1</span>/<span id="total-questions">30</span></div>
+            <div>Score: <span id="score">0</span>/<span id="total-score">30</span></div>
+        </div>
+
+        <div id="quiz-container">
+            <!-- Questions will be inserted here by JavaScript -->
+        </div>
+
+        <div class="navigation">
+            <button id="prev-btn" disabled>Previous</button>
+            <button id="next-btn">Next</button>
+        </div>
+
+        <div id="results" class="results">
+            <div class="score">Your Score: <span class="score-value" id="final-score">0</span>/30</div>
+            <p id="performance-message"></p>
+            <button class="restart-btn" id="restart-btn">Restart Quiz</button>
+            <button class="review-btn" id="review-btn">Review Incorrect Answers</button>
+        </div>
+
+        <div id="review-section" class="review-section">
+            <h2 class="review-title">Questions Answered Incorrectly</h2>
+            <div id="incorrect-questions-list"></div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz data (all 30 questions from the PDF)
+        const quizData = [
+            {
+                question: "Muscle-setting exercises are characterized by:",
+                options: [
+                    "High-intensity contractions against maximal resistance.",
+                    "Low-intensity isometric contractions against little to no resistance.",
+                    "Dynamic concentric contractions through a full range.",
+                    "Eccentric contractions to control a heavy load."
+                ],
+                answer: 1,
+                explanation: "Low-intensity isometric contractions against little to no resistance. (Page 2, in Types of Resistance Exercise PDF)"
+            },
+            {
+                question: "What is the recommended duration for holding an isometric contraction to achieve adaptive changes?",
+                options: [
+                    "6-10 seconds",
+                    "3-5 seconds",
+                    "15-20 seconds",
+                    "30-45 seconds"
+                ],
+                answer: 0,
+                explanation: "6-10 seconds (Page 3, in Types of Resistance Exercise PDF)"
+            },
+            {
+                question: "A primary rationale for using isometric exercise is:",
+                options: [
+                    "To significantly improve dynamic strength across the entire range of motion.",
+                    "To minimize muscle atrophy when joint movement is restricted by external immobilization.",
+                    "To replicate the exact velocity of functional activities.",
+                    "To completely eliminate the risk of a pressor response."
+                ],
+                answer: 1,
+                explanation: "To minimize muscle atrophy when joint movement is restricted by external immobilization. (Page 3, in Types of Resistance Exercise PDF)"
+            },
+            {
+                question: "The phenomenon where strength gains from isometric exercise occur only at or very near the joint angle trained is known as:",
+                options: [
+                    "Cross-training effect",
+                    "Velocity overflow",
+                    "Dynamic carryover",
+                    "Joint angle specificity"
+                ],
+                answer: 3,
+                explanation: "Joint angle specificity (Page 4, in Types of Resistance Exercise PDF)"
+            },
+            {
+                question: "To minimize the pressor response during isometric exercise, patients should be instructed to:",
+                options: [
+                    "Hold their breath during the contraction.",
+                    "Perform rhythmic breathing, exhaling during the contraction.",
+                    "Perform a Valsalva maneuver.",
+                    "Breathe in rapidly at the start of the hold."
+                ],
+                answer: 1,
+                explanation: "Perform rhythmic breathing, exhaling during the contraction. (Page 4, in Types of Resistance Exercise PDF)"
+            },
+            {
+                question: "During a concentric muscle contraction:",
+                options: [
+                    "The muscle lengthens while controlling a load.",
+                    "The muscle length remains constant.",
+                    "The muscle shortens to overcome an external resistance.",
+                    "The muscle produces more force than during an eccentric contraction with the same load."
+                ],
+                answer: 2,
+                explanation: "The muscle shortens to overcome an external resistance. (Page 4, in Types of Resistance Exercise PDF)"
+            },
+            {
+                question: "Why can a greater load be lowered (eccentric) than lifted (concentric)?",
+                options: [
+                    "Concentric contractions are more metabolically efficient.",
+                    "Concentric contractions produce more force.",
+                    "Noncontractile connective tissues assist in controlling the load during eccentric contractions.",
+                    "Motor unit recruitment is lower during eccentric contractions."
+                ],
+                answer: 2,
+                explanation: "Noncontractile connective tissues assist in controlling the load during eccentric contractions. (Page 5, in Types of Resistance Exercise PDF)"
+            },
+            {
+                question: "The cross-training effect refers to:",
+                options: [
+                    "A slight increase in strength in the contralateral, unexercised limb.",
+                    "Strength gains in the exercised muscle group.",
+                    "The carryover of strength gains to functional tasks.",
+                    "The effect of varying resistance throughout the range of motion."
+                ],
+                answer: 0,
+                explanation: "A slight increase in strength in the contralateral, unexercised limb. (Page 6, in Types of Resistance Exercise PDF)"
+            },
+            {
+                question: "A key limitation of Dynamic Constant External Resistance (DCER) exercise is that the muscle is challenged maximally at:",
+                options: [
+                    "Multiple points throughout the range of motion.",
+                    "Only one point in the range of motion.",
+                    "The fastest possible velocity.",
+                    "The point of maximum metabolic efficiency."
+                ],
+                answer: 1,
+                explanation: "Only one point in the range of motion. (Page 7, in Types of Resistance Exercise PDF)"
+            },
+            {
+                question: "Variable resistance exercise is designed to:",
+                options: [
+                    "Maintain a constant velocity of movement.",
+                    "Load the muscles more effectively at multiple points in the range of motion.",
+                    "Apply resistance only at the end of the range.",
+                    "Be performed only in an open-chain manner."
+                ],
+                answer: 1,
+                explanation: "Load the muscles more effectively at multiple points in the range of motion. (Page 7, in Types of Resistance Exercise PDF)"
+            },
+            {
+                question: "The defining feature of isokinetic exercise is:",
+                options: [
+                    "A constant external load.",
+                    "A variable load that increases as the muscle fatigues.",
+                    "Exercise performed only in a closed kinetic chain.",
+                    "A predetermined and constant velocity of movement."
+                ],
+                answer: 3,
+                explanation: "A predetermined and constant velocity of movement. (Page 7, in Types of Resistance Exercise PDF)"
+            },
+            {
+                question: "Isokinetic exercise is also known as:",
+                options: [
+                    "Constant load exercise",
+                    "Accommodating resistance exercise",
+                    "Variable velocity exercise",
+                    "Static resistance exercise"
+                ],
+                answer: 1,
+                explanation: "Accommodating resistance exercise (Page 8, in Types of Resistance Exercise PDF)"
+            },
+            {
+                question: "A significant limitation regarding the carryover of isokinetic training to functional performance is:",
+                options: [
+                    "It is too effective at isolating single muscle groups.",
+                    "The velocities used in training often exceed those used in daily activities.",
+                    "Functional activities often occur at a constant velocity.",
+                    "It cannot be used for concentric contractions."
+                ],
+                answer: 0,
+                explanation: "It is too effective at isolating single muscle groups. (Page 9, in Types of Resistance Exercise PDF)"
+            },
+            {
+                question: "During the progression of isokinetic training in rehabilitation, which type of contraction is typically introduced first?",
+                options: [
+                    "Eccentric isokinetic",
+                    "Concentric isokinetic",
+                    "Isometric at a single angle",
+                    "High-velocity eccentric"
+                ],
+                answer: 1,
+                explanation: "Concentric isokinetic (Page 10, in Types of Resistance Exercise PDF)"
+            },
+            {
+                question: "A hallmark of the PNF approach is the use of:",
+                options: [
+                    "Constant velocity movements on an isokinetic dynamometer.",
+                    "Functionally based diagonal patterns of movement.",
+                    "Isolated, single-plane joint movements.",
+                    "Exclusively open-chain exercises."
+                ],
+                answer: 1,
+                explanation: "Functionally based diagonal patterns of movement. (Page 12, in Types of Resistance Exercise PDF)"
+            },
+            {
+                question: "In PNF, the \"stretch stimulus\" involves:",
+                options: [
+                    "Compressing the joint surfaces to enhance stability.",
+                    "Applying a quick stretch to facilitate a phasic contraction.",
+                    "Physically positioning the body to lengthen the muscles that will contract.",
+                    "Using verbal commands to direct the patient's movement."
+                ],
+                answer: 2,
+                explanation: "Physically positioning the body to lengthen the muscles that will contract. (Page 13, in Types of Resistance Exercise PDF)"
+            },
+            {
+                question: "The use of a stretch reflex in PNF is not advisable during:",
+                options: [
+                    "The final stages of rehabilitation for sports performance.",
+                    "Training for muscular endurance.",
+                    "The early stages of soft tissue healing after injury or surgery.",
+                    "Sessions focusing on high-velocity movements."
+                ],
+                answer: 2,
+                explanation: "The early stages of soft tissue healing after injury or surgery. (Page 14, in Types of Resistance Exercise PDF)"
+            },
+            {
+                question: "Progressive Resistance Exercise (PRE) is a system of dynamic training that uses:",
+                options: [
+                    "A constant velocity of movement.",
+                    "A constant external load that is incrementally increased.",
+                    "Manual resistance provided by a therapist.",
+                    "Variable resistance based on joint angle."
+                ],
+                answer: 1,
+                explanation: "A constant external load that is incrementally increased. (Page 15, in Types of Resistance Exercise PDF)"
+            },
+            {
+                question: "In the DeLorme PRE regimen, the three sets are performed as follows:",
+                options: [
+                    "100% of 10-RM, then 75%, then 50%",
+                    "50% of 10-RM, then 75%, then 100%",
+                    "75% of 10-RM, then 100%, then 50%",
+                    "100% of 10-RM for all three sets"
+                ],
+                answer: 1,
+                explanation: "50% of 10-RM, then 75%, then 100% (Page 15, in Types of Resistance Exercise PDF)"
+            },
+            {
+                question: "Manual Resistance Exercise is particularly useful in the early stages of rehabilitation because:",
+                options: [
+                    "The resistance can be measured quantitatively with high precision.",
+                    "It requires expensive equipment for effective application.",
+                    "The resistance can be carefully controlled and the range of motion monitored.",
+                    "It is the only way to provide maximal resistance."
+                ],
+                answer: 2,
+                explanation: "The resistance can be carefully controlled and the range of motion monitored. (Page 1, in Types of Resistance Exercise PDF)"
+            },
+            {
+                question: "What is the primary difference between the DeLorme and Oxford PRE regimens?",
+                options: [
+                    "DeLorme uses regressive loading, while Oxford uses progressive loading.",
+                    "Oxford uses a 5-RM, while DeLorme uses a 10-RM.",
+                    "Only the DeLorme regimen has been shown to improve strength.",
+                    "DeLorme builds in a warm-up, while Oxford decreases resistance as the muscle fatigues."
+                ],
+                answer: 3,
+                explanation: "DeLorme builds in a warm-up, while Oxford decreases resistance as the muscle fatigues. (Page 15, in Types of Resistance Exercise PDF)"
+            },
+            {
+                question: "What is a primary goal of stabilization exercises, a form of isometric exercise?",
+                options: [
+                    "To maximize muscle hypertrophy through full range dynamic contractions.",
+                    "To develop a submaximal, sustained co-contraction for postural or joint stability.",
+                    "To produce high-velocity, phasic muscle contractions.",
+                    "To significantly increase cardiovascular endurance."
+                ],
+                answer: 1,
+                explanation: "To develop a submaximal, sustained co-contraction for postural or joint stability. (Page 2, in Types of Resistance Exercise PDF)"
+            },
+            {
+                question: "During eccentric exercise, what happens to the muscle?",
+                options: [
+                    "It shortens while tension is produced.",
+                    "It lengthens while tension is produced.",
+                    "It remains the same length while tension is produced.",
+                    "It relaxes completely while an external load moves the joint."
+                ],
+                answer: 1,
+                explanation: "It lengthens while tension is produced. (Page 5, in Types of Resistance Exercise PDF)"
+            },
+            {
+                question: "Why is isokinetic exercise described as \"accommodating\"?",
+                options: [
+                    "The external resistance adjusts to match the force applied by the patient.",
+                    "It accommodates different levels of patient motivation.",
+                    "It can be performed in any clinical setting without special equipment.",
+                    "It accommodates movements in multiple planes simultaneously."
+                ],
+                answer: 0,
+                explanation: "The external resistance adjusts to match the force applied by the patient. (Page 8, in Types of Resistance Exercise PDF)"
+            },
+            {
+                question: "A significant advantage of isokinetic dynamometry is its ability to:",
+                options: [
+                    "Be easily incorporated into a patient's home exercise program.",
+                    "Replicate the exact multi-joint, multi-plane movements of most sports.",
+                    "Provide resistance to opposing muscle groups at a joint (reciprocal training).",
+                    "Generate higher forces than any other form of resistance training."
+                ],
+                answer: 2,
+                explanation: "Provide resistance to opposing muscle groups at a joint (reciprocal training). (Page 8, in Types of Resistance Exercise PDF)"
+            },
+            {
+                question: "In PNF, the principle of \"maximal resistance\" refers to:",
+                options: [
+                    "The absolute maximum weight a patient can lift one time.",
+                    "The greatest resistance that allows smooth, pain-free movement through the range.",
+                    "A resistance level that can only be overcome with a Valsalva maneuver.",
+                    "Resistance that is constant throughout the entire movement pattern."
+                ],
+                answer: 1,
+                explanation: "The greatest resistance that allows smooth, pain-free movement through the range. (Page 13, in Types of Resistance Exercise PDF)"
+            },
+            {
+                question: "The PNF technique of \"approximation\" involves:",
+                options: [
+                    "Separating joint surfaces to inhibit pain.",
+                    "Applying a quick stretch to facilitate a contraction.",
+                    "Gently compressing joint surfaces to enhance stability.",
+                    "Using verbal commands to direct movement."
+                ],
+                answer: 2,
+                explanation: "Gently compressing joint surfaces to enhance stability. (Page 14, in Types of Resistance Exercise PDF)"
+            },
+            {
+                question: "Compared to concentric exercise, why is eccentric exercise considered more metabolically efficient?",
+                options: [
+                    "It consumes more oxygen and energy stores.",
+                    "It involves the recruitment of fewer motor units.",
+                    "It consumes less oxygen and energy stores.",
+                    "Both B and C."
+                ],
+                answer: 3,
+                explanation: "Both B and C. (Page 6, in Types of Resistance Exercise PDF)"
+            },
+            {
+                question: "High-intensity isometric exercise is contraindicated for patients with:",
+                options: [
+                    "A history of delayed-onset muscle soreness (DOMS).",
+                    "A history of cardiac or vascular disorders.",
+                    "Weakness in the contralateral limb.",
+                    "Full, pain-free range of motion."
+                ],
+                answer: 1,
+                explanation: "A history of cardiac or vascular disorders. (Page 4, in Types of Resistance Exercise PDF)"
+            },
+            {
+                question: "What is a key procedural element for a therapist applying PNF patterns?",
+                options: [
+                    "The therapist should remain positioned and aligned along the diagonal planes of movement.",
+                    "The therapist should stand in a fixed position, resisting movement.",
+                    "Manual contacts should be placed exclusively on the antagonist muscles.",
+                    "Resistance should be applied only through the therapist's upper extremity strength."
+                ],
+                answer: 0,
+                explanation: "The therapist should remain positioned and aligned along the diagonal planes of movement. (Page 13, in Types of Resistance Exercise PDF)"
+            }
+        ];
+
+        // Quiz state variables
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = new Array(quizData.length).fill(null);
+        let incorrectQuestions = [];
+
+        // DOM elements
+        const quizContainer = document.getElementById('quiz-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const currentQuestionEl = document.getElementById('current-question');
+        const totalQuestionsEl = document.getElementById('total-questions');
+        const scoreEl = document.getElementById('score');
+        const totalScoreEl = document.getElementById('total-score');
+        const resultsContainer = document.getElementById('results');
+        const finalScoreEl = document.getElementById('final-score');
+        const performanceMessageEl = document.getElementById('performance-message');
+        const restartBtn = document.getElementById('restart-btn');
+        const reviewBtn = document.getElementById('review-btn');
+        const reviewSection = document.getElementById('review-section');
+        const incorrectQuestionsList = document.getElementById('incorrect-questions-list');
+        const darkModeToggle = document.getElementById('dark-mode-toggle');
+        const lightText = document.querySelector('.light-text');
+        const darkText = document.querySelector('.dark-text');
+
+        // Initialize quiz
+        function initQuiz() {
+            totalQuestionsEl.textContent = quizData.length;
+            totalScoreEl.textContent = quizData.length;
+            showQuestion();
+            updateProgressBar();
+            
+            // Initialize dark mode based on system preference
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.body.classList.add('dark-mode');
+                darkModeToggle.checked = true;
+                updateToggleText(true);
+            } else {
+                updateToggleText(false);
+            }
+            
+            // Event listeners
+            prevBtn.addEventListener('click', showPreviousQuestion);
+            nextBtn.addEventListener('click', showNextQuestion);
+            restartBtn.addEventListener('click', restartQuiz);
+            reviewBtn.addEventListener('click', showIncorrectQuestions);
+            darkModeToggle.addEventListener('change', toggleDarkMode);
+        }
+
+        // Toggle dark mode
+        function toggleDarkMode() {
+            const isDarkMode = darkModeToggle.checked;
+            document.body.classList.toggle('dark-mode', isDarkMode);
+            updateToggleText(isDarkMode);
+        }
+
+        // Update toggle text opacity
+        function updateToggleText(isDarkMode) {
+            if (isDarkMode) {
+                lightText.style.opacity = '0.5';
+                darkText.style.opacity = '1';
+            } else {
+                lightText.style.opacity = '1';
+                darkText.style.opacity = '0.5';
+            }
+        }
+
+        // Show current question
+        function showQuestion() {
+            currentQuestionEl.textContent = currentQuestion + 1;
+            scoreEl.textContent = score;
+            
+            const question = quizData[currentQuestion];
+            let optionsHTML = '';
+            
+            question.options.forEach((option, index) => {
+                let optionClass = 'option';
+                if (userAnswers[currentQuestion] === index) {
+                    optionClass += ' selected';
+                    if (index === question.answer) {
+                        optionClass += ' correct';
+                    } else {
+                        optionClass += ' incorrect';
+                    }
+                }
+                
+                optionsHTML += `
+                    <div class="${optionClass}" data-index="${index}">
+                        ${String.fromCharCode(65 + index)}) ${option}
+                    </div>
+                `;
+            });
+            
+            let feedbackHTML = '';
+            if (userAnswers[currentQuestion] !== null) {
+                const isCorrect = userAnswers[currentQuestion] === question.answer;
+                feedbackHTML = `
+                    <div class="feedback ${isCorrect ? 'correct' : 'incorrect'}">
+                        ${isCorrect ? '✓ Correct!' : '✗ Incorrect!'} 
+                        ${!isCorrect ? `Correct answer: ${String.fromCharCode(65 + question.answer)}) ${question.options[question.answer]}` : ''}
+                        <br><br>Explanation: ${question.explanation}
+                    </div>
+                `;
+            }
+            
+            quizContainer.innerHTML = `
+                <div class="question">
+                    <div class="question-number">Question ${currentQuestion + 1}/${quizData.length}</div>
+                    <div class="question-text">${question.question}</div>
+                    <div class="options">${optionsHTML}</div>
+                    ${feedbackHTML}
+                </div>
+            `;
+            
+            // Add event listeners to options
+            const optionElements = quizContainer.querySelectorAll('.option');
+            optionElements.forEach(option => {
+                option.addEventListener('click', selectOption);
+            });
+            
+            // Update navigation buttons
+            prevBtn.disabled = currentQuestion === 0;
+            nextBtn.textContent = currentQuestion === quizData.length - 1 ? 'Finish Quiz' : 'Next';
+        }
+
+        // Select an option
+        function selectOption(e) {
+            if (userAnswers[currentQuestion] !== null) return; // Already answered
+            
+            const selectedOption = e.currentTarget;
+            const selectedIndex = parseInt(selectedOption.dataset.index);
+            
+            userAnswers[currentQuestion] = selectedIndex;
+            
+            // Check if answer is correct
+            if (selectedIndex === quizData[currentQuestion].answer) {
+                score++;
+                scoreEl.textContent = score;
+            } else {
+                // Add to incorrect questions list
+                incorrectQuestions.push({
+                    question: quizData[currentQuestion].question,
+                    userAnswer: selectedIndex,
+                    correctAnswer: quizData[currentQuestion].answer,
+                    options: quizData[currentQuestion].options,
+                    explanation: quizData[currentQuestion].explanation,
+                    questionNumber: currentQuestion + 1
+                });
+            }
+            
+            showQuestion();
+            updateProgressBar();
+        }
+
+        // Show next question
+        function showNextQuestion() {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // Show previous question
+        function showPreviousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+
+        // Update progress bar
+        function updateProgressBar() {
+            const progress = ((currentQuestion + 1) / quizData.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        // Show results
+        function showResults() {
+            quizContainer.style.display = 'none';
+            document.querySelector('.navigation').style.display = 'none';
+            document.querySelector('.progress-container').style.display = 'none';
+            document.querySelector('.stats').style.display = 'none';
+            
+            finalScoreEl.textContent = score;
+            
+            // Performance message
+            const percentage = (score / quizData.length) * 100;
+            let message = '';
+            if (percentage >= 80) {
+                message = 'Excellent! You have a strong understanding of Therapeutic Modalities Lecture No. 4 (P.2).';
+            } else if (percentage >= 60) {
+                message = 'Good job! You have a solid grasp of the material.';
+            } else if (percentage >= 40) {
+                message = 'Not bad! Review the material and try again.';
+            } else {
+                message = 'Keep studying! Review the lectures and try again.';
+            }
+            
+            performanceMessageEl.textContent = message;
+            resultsContainer.style.display = 'block';
+            
+            // Show review button only if there are incorrect answers
+            if (incorrectQuestions.length > 0) {
+                reviewBtn.style.display = 'inline-block';
+            } else {
+                reviewBtn.style.display = 'none';
+            }
+        }
+
+        // Show incorrect questions
+        function showIncorrectQuestions() {
+            resultsContainer.style.display = 'none';
+            reviewSection.style.display = 'block';
+            
+            let incorrectHTML = '';
+            incorrectQuestions.forEach((item, index) => {
+                incorrectHTML += `
+                    <div class="review-question">
+                        <div class="review-question-number">Question ${item.questionNumber}</div>
+                        <div class="review-question-text">${item.question}</div>
+                        <div>Your answer: ${String.fromCharCode(65 + item.userAnswer)}) ${item.options[item.userAnswer]}</div>
+                        <div class="review-answer review-correct">Correct answer: ${String.fromCharCode(65 + item.correctAnswer)}) ${item.options[item.correctAnswer]}</div>
+                        <div class="review-explanation">${item.explanation}</div>
+                    </div>
+                `;
+            });
+            
+            incorrectQuestionsList.innerHTML = incorrectHTML;
+        }
+
+        // Restart quiz
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            userAnswers = new Array(quizData.length).fill(null);
+            incorrectQuestions = [];
+            
+            quizContainer.style.display = 'block';
+            document.querySelector('.navigation').style.display = 'flex';
+            document.querySelector('.progress-container').style.display = 'block';
+            document.querySelector('.stats').style.display = 'flex';
+            resultsContainer.style.display = 'none';
+            reviewSection.style.display = 'none';
+            
+            showQuestion();
+            updateProgressBar();
+        }
+
+        // Initialize the quiz when the page loads
+        window.onload = initQuiz;
+    </script>
+</body>
+</html>
